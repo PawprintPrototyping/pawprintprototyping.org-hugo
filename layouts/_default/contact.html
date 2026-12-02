@@ -1,0 +1,106 @@
+{{ define "main" }}
+
+{{ partial "page-title.html" . }}
+
+<section class="contact-form">
+  <div class="container">
+    {{ with site.Params.contact.form }}{{ if .enable -}}
+    <div class="row">
+      <form method="POST" {{ if .use_netlify }}name="{{ printf "contact_%s" $.Language.Lang }}" action="{{ "/message_sent" | relLangURL }}" netlify netlify-honeypot="nhp"{{ else }}name="contact" action="{{ .action | safeURL }}"{{ end }}>
+        <div class="col-md-6 col-sm-12">
+          <div class="block">
+            <div class="form-group">
+              <label for="name" hidden>{{ i18n "contact_form_name" }}</label>
+              <input id="name" name="name" type="text" class="form-control" placeholder="{{ i18n "contact_form_name" }}" required>
+            </div>
+            <div class="form-group">
+              <label for="email" hidden>{{ i18n "contact_form_email" }}</label>
+              <input id="email" name="email" type="email" autocomplete="email" class="form-control" placeholder="{{ i18n "contact_form_email" }}" required>
+            </div>
+            <div class="form-group">
+              <label for="subject" hidden>{{ i18n "contact_form_subject" }}</label>
+              <input id="subject" name="subject" type="text" class="form-control" placeholder="{{ i18n "contact_form_subject" }}" required>
+            </div>
+            {{ if .use_netlify -}}
+            <div class="form-group-h">
+              <input name="nhp" type="text" class="form-control" placeholder="Are you made of flesh and bone?">
+            </div>
+            {{- end }}
+            {{ if .use_recaptcha -}}
+            <div class="form-group-h">
+              <input type="hidden" id="captchaResponse" name="g-recaptcha-response">
+            </div>
+            {{- end }}
+          </div>
+        </div>
+        <div class="col-md-6 col-sm-12">
+          <div class="block">
+            <div class="form-group-2">
+              <label for="message" hidden>{{ i18n "contact_form_message" }}</label>
+              <textarea id="message" name="message" class="form-control" rows="4" placeholder="{{ i18n "contact_form_message" }}" required></textarea>
+            </div>
+            <button class="btn btn-default" type="submit">{{ i18n "submit" }}</button>
+          </div>
+        </div>
+      </form>
+    </div>
+    {{- end }}{{ end }}
+    <div class="contact-box row">
+      {{ with site.Params.contact -}}
+      <div class="col-md-6 col-sm-12">
+        <div class="block">
+          <h2>{{ i18n "address_title" }}</h2>
+          <ul class="address-block">
+            {{ $add_address_descriptors := .address_descriptors }}
+            {{ with site.Params.location }}<li><i class="fas fa-map-marker-alt"></i>{{ if $add_address_descriptors }}{{ i18n "location" | printf "%s: " }}{{ end }}<div>{{ . | markdownify }}</div></li>{{ end }}
+            {{ with site.Params.email }}<li><i class="fas fa-envelope"></i>{{ if $add_address_descriptors }}{{ i18n "email" | printf "%s: " }}{{ end }}{{ partial "cloak_email" . }}</li>{{ end }}
+            {{ with site.Params.phone }}<li><i class="fas fa-tty"></i>{{ if $add_address_descriptors }}{{ i18n "phone" | printf "%s: " }}{{ end }}{{ . }}</li>{{ end }}
+          </ul>
+          <ul class="social-icons">
+            {{ range .Site.Params.social }}
+            <li><a href="{{ .link | safeURL }}"><i class="{{ .icon }}"></i></a></li>
+            {{ end }}
+          </ul>
+        </div>
+      </div>
+      {{- end }}
+      {{ with site.Params.osm }}{{ if .enable -}}
+      <div class="col-md-6 col-sm-12">
+        <div class="block">
+          <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+          <div id="osm-map" class="osm-map" role="region" aria-label="Map"></div>
+          <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+          <script>
+            (function () {
+              var pos = [{{ .latitude }}, {{ .longitude }}];
+              var map = L.map('osm-map', {scrollWheelZoom: false}).setView(pos, {{ .zoom | default 16 }});
+              L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                maxZoom: 19,
+                attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+              }).addTo(map);
+              var popup = document.createElement('div');
+              var title = document.createElement('strong');
+              title.textContent = {{ site.Title }};
+              popup.appendChild(title);
+              {{ with site.Params.location }}
+              popup.appendChild(document.createElement('br'));
+              popup.appendChild(document.createTextNode({{ . }}));
+              {{ end }}
+              var osmUrl = 'https://www.openstreetmap.org/?mlat=' + pos[0] + '&mlon=' + pos[1] +
+                '#map=' + {{ .zoom | default 16 }} + '/' + pos[0] + '/' + pos[1];
+              {{ with .node_url }}osmUrl = {{ . }};{{ end }}
+              var marker = L.marker(pos, {title: 'Open in OpenStreetMap', alt: 'Open in OpenStreetMap'}).addTo(map);
+              marker.bindTooltip(popup);
+              marker.on('click', function () {
+                window.open(osmUrl, '_blank', 'noopener');
+              });
+            })();
+          </script>
+        </div>
+      </div>
+      {{- end }}{{ end }}
+    </div>
+  </div>
+</section>
+
+{{ end }}
