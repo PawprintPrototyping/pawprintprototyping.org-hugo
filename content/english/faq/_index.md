@@ -4,6 +4,7 @@ description: "Questions, frequently asked, frequently answered."
 date: 2024-02-07T13:05:29+06:00 
 draft: false
 bg_image: "images/featue-bg.jpg"
+layout: "faq"
 ---
 
 ### What is a hackerspace?

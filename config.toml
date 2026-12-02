@@ -6,7 +6,6 @@ theme = "airspace-hugo"
 pagination.pagerSize = "4"
 
 ################################# Outputs #################################
-# hugo outputs
 [outputs]
 home = [ "HTML", "RSS"]
 
@@ -15,33 +14,55 @@ home = [ "HTML", "RSS"]
 unsafe = true
 
 
+################################ Variables ################################
+[params.variables]
+color_primary = "#655e7a"
+body_color = "#fff"
+text_color = "#666666"
+text_dark = "#333333"
+text_light = "#7b7b7b"
+border_color = "#ACB9C4"
+black = "#000000"
+white = "#ffffff"
+light = "#f5f5f5"
+font_size = "15px"
+font_scale = "1.25"
+font_primary = "Roboto:wght@300;400;500;700"
+font_primary_type = "sans-serif"
+font_secondary = "Volkhov:ital@1"
+font_secondary_type = "serif"
+font_icon = "Font Awesome 5 Free"
+
+
 #################################### Plugins ##############################
 
 # CSS Plugins
 [[params.plugins.css]]
 link = "plugins/bootstrap/bootstrap.min.css"
 [[params.plugins.css]]
-link = "plugins/Ionicons/css/ionicons.min.css"
-[[params.plugins.css]]
-link = "plugins/magnific-popup/magnific-popup.css"
-[[params.plugins.css]]
 link = "plugins/slick/slick.css"
+[[params.plugins.css]]
+link = "plugins/font-awesome/fontawesome.min.css"
+[[params.plugins.css]]
+link = "plugins/font-awesome/brands.css"
+[[params.plugins.css]]
+link = "plugins/font-awesome/solid.css"
 [[params.plugins.css]]
 link = "plugins/spacestatus/spacestatus.css"
 
 # JS Plugins
 [[params.plugins.js]]
-link = "plugins/jQuery/jquery.min.js"
+link = "plugins/jquery/jquery.min.js"
 [[params.plugins.js]]
 link = "plugins/bootstrap/bootstrap.min.js"
 [[params.plugins.js]]
 link = "plugins/slick/slick.min.js"
 [[params.plugins.js]]
-link = "plugins/magnific-popup/jquery.magnific-popup.min.js"
-[[params.plugins.js]]
 link = "plugins/shuffle/shuffle.min.js"
 [[params.plugins.js]]
 link = "plugins/google-map/gmap.js"
+[[params.plugins.js]]
+link = "plugins/webfont-loader/webfont-loader-2.min.js"
 [[params.plugins.js]]
 link = "plugins/spacestatus/spacestatus.js"
 
@@ -54,13 +75,17 @@ sidebar = ["recent_posts", "taxonomy_category", "taxonomy_tags"]
 
 #################### default parameters ################################
 [params]
-logo = "images/logo.png"
+logo = "images/logo.svg"
+logo_width = "150px"
+favicon = "images/favicon.png"
+image = "images/logo.png"
+navbar_fixed = false
 # Meta data
 description = "Pawprint Prototyping is a non-profit hackerspace in Santa Clara with furry flair"
 author = "Pawprint Prototyping"
 # Contact Information
 mobile = "(669) 696-7297"
-email = "info [at] pawprintprototyping [dot] org"
+email = "info@pawprintprototyping.org"
 location = "545 Aldo Ave #24, Santa Clara, CA 95054"
 phone = "(669) 696-7297"
 # contact form action
@@ -72,6 +97,12 @@ copyright = """\
 Content on this website is available under a [CC BY-NC 4.0 license](https://creativecommons.org/licenses/by-nc/4.0/)<br>
 Pawprint Prototyping is a 501(c)(3) non-profit.  EIN: 84-4428024
 """
+
+[params.contact.form]
+enable = true
+use_netlify = false
+use_recaptcha = false
+action = "https://formspree.io/f/mpzorqev"
 
 # Preloader
 [params.preloader]
@@ -87,10 +118,17 @@ link = "contact"
 # google map
 [params.gmap]
 enable = false
-gmap_api = "https://maps.googleapis.com/maps/api/js?key=AIzaSyCcABaamniA6OL5YvYSpB3pFMNrXwXnLwU&libraries=places"
+gmap_api = "https://maps.googleapis.com/maps/api/js?ikey=AIzaSyCcABaamniA6OL5YvYSpB3pFMNrXwXnLwU&libraries=places"
 map_latitude = "37.385768"
 map_longitude = "-121.9487897"
 map_marker = "images/marker.png"
+
+[params.osm]
+enable = true
+node_url = "https://www.openstreetmap.org/node/10292426936"
+latitude = "37.3858524"
+longitude = "-121.9461804"
+zoom = 16
 
 [Languages.en]
 languageName = "En"
