@@ -1,7 +1,7 @@
 const spacestatus_endpoint = "https://members.pawprintprototyping.org/api/spacedirectory/";
 
 const update_spacestatus_callback = function(data) {
-        
+
     const updated = new Date(data.state.lastchange * 1000).toISOString();
     const title = "Updated: " + updated + "\n" + data.state.message;
     if (data.state.open) {
@@ -12,9 +12,12 @@ const update_spacestatus_callback = function(data) {
         $("#spacestatus+a").html("Closed").prop("title", title);
     }
 
-    $(".ion-ios-people + .count").attr("data-count", data.sensors.total_member_count[0].value);
-    $(".member-count").html(data.sensors.total_member_count[0].value);
-    
+    const member_count = data.sensors.total_member_count[0].value;
+    $(".fa-users + .count").attr("data-count", member_count);
+    $(".member-count").html(member_count);
+    // retrigger animation in case it already ran before the data arrived
+    $(window).trigger("scroll");
+
 };
 
 const update_spacestatus_fail = function(data) {
