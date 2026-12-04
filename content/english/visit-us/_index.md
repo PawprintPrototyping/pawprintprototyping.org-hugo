@@ -47,7 +47,7 @@ around.
 Come and see how we do business! There will be board members here at this time,
 which makes it a good time to visit if you would like to become a member.
 General Body meetings overlap with open house, so you may come at **5:30pm** if
-you wish and see the space before the meeting. 
+you wish to see the space before the meeting. 
 Very rarely, general body meetings get moved due to scheduling conflicts.
 Confirm the date on our calendar before coming.
 
