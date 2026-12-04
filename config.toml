@@ -196,11 +196,16 @@ URL = "contact"
 weight = 9
 
 [[Languages.en.menu.main]]
+name = "Visit"
+URL = "visit-us"
+weight = 10
+
+[[Languages.en.menu.main]]
 name = "Status"
 id = "spaceswitch"
 pre = '<span id="spacestatus" class=""></i></span>'
 URL = "https://wikijs.pawprintprototyping.org/en/space-switch"
-weight = 10
+weight = 11
 
 # footer menu
 [[Languages.en.menu.footer]]
