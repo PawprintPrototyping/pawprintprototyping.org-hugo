@@ -38,7 +38,7 @@ th, td {
 <div class="col-md-6">
 
 # Pawprint Prototyping
-## 545 Aldo Ave, Suite 25
+## 545 Aldo Ave, Suite 24
 ## Santa Clara, CA, 95054
 ## (669) 696-7297
 
