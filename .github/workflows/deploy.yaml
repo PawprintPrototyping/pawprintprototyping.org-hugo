@@ -14,17 +14,19 @@ concurrency:
 jobs:
   deploy:
     runs-on: ubuntu-26.04
+    timeout-minutes: 15
     permissions:
       contents: read
       deployments: write # records the deploy in the repo's Environments
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           submodules: true  # Fetch Hugo themes (true OR recursive)
+          persist-credentials: false
           fetch-depth: 0    # Fetch all history for .GitInfo and .Lastmod
 
       - name: Setup Hugo
-        uses: peaceiris/actions-hugo@v3
+        uses: peaceiris/actions-hugo@d1c81a15d4e6dca7086a17b9c2565cb70fd576bf # v3
         with:
           hugo-version: '0.159.2'
           extended: true
@@ -32,14 +34,14 @@ jobs:
       - name: Build
         run: hugo --minify
       
-      - uses: BunnyWay/actions/deploy-site@deploy-site_0.1.2
+      - uses: BunnyWay/actions/deploy-site@931a74b9c45ea9f9f01435fbbf1649830e67d3b3 # deploy-site_0.1.2
         with:
           site: "pawprintprototyping-org"
           directory: "public"
           api_key: ${{ secrets.BUNNYNET_API_KEY }}
 
       - name: Deploy to cloud server
-        uses: easingthemes/ssh-deploy@v6.0.1
+        uses: easingthemes/ssh-deploy@734a8611e9919d2b54afd6498990494553b59538 # v6.0.1
         env:
             SSH_PRIVATE_KEY: ${{ secrets.PROD_SSH_KEY }}
             ARGS: "-rltgoDzvO --delete"
