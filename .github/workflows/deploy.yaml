@@ -41,7 +41,7 @@ jobs:
           api_key: ${{ secrets.BUNNYNET_API_KEY }}
 
       - name: Deploy to cloud server
-        uses: easingthemes/ssh-deploy@734a8611e9919d2b54afd6498990494553b59538 # v6.0.1
+        uses: easingthemes/ssh-deploy@35647dbb6c84e9f4c4ff546acffbfe40e5650576 # v6.0.3
         env:
             SSH_PRIVATE_KEY: ${{ secrets.PROD_SSH_KEY }}
             ARGS: "-rltgoDzvO --delete"
