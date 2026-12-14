@@ -1,0 +1,34 @@
+---
+name: 🌈 GitHub Actions Security Analysis (zizmor)
+
+on:
+  push:
+    branches:
+      - "master"
+  pull_request:
+    branches: 
+      - "**"
+
+permissions:
+  contents: read
+
+jobs:
+  gha-lint:
+    timeout-minutes: 30
+    name: GitHub Actions lint
+    runs-on: ubuntu-latest
+    permissions:
+      checks: write
+      contents: read
+      pull-requests: write
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Run actionlint, zizmor, and ghalint
+        uses: ne-sachirou/lint-gha-reviewdog@c4f93fc0d4856cc4124c352b9c182a55af2e80f7  # v0.0.16
+        with:
+          github_token: ${{ github.token }}
+          toolset: all
