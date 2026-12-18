@@ -1,0 +1,30 @@
+// The theme update made the paragraph margins CHUNKY
+.post-content {
+  li {
+    line-height: 1.6;
+    margin-bottom: 6px;
+
+    > p {
+      margin-bottom: 0;
+      line-height: inherit;
+    }
+
+    > ol,
+    > ul {
+      margin-top: 6px;
+      margin-bottom: 0;
+      padding-bottom: 0;
+    }
+  }
+}
+
+// Match the previous nav link color
+.navigation .navbar-nav a {
+  color: #5c5c5c;
+}
+
+.osm-map {
+  height: 400px;
+  width: 100%;
+  z-index: 0;
+}

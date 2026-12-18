@@ -28,3 +28,22 @@
   translation: Tags
 - id: categories
   translation: Categories
+
+- id: contact_form_name
+  translation: Your name
+- id: contact_form_email
+  translation: Your e-mail address
+- id: contact_form_subject
+  translation: Subject
+- id: contact_form_message
+  translation: Message
+- id: faq_toc_title
+  translation: Outline
+- id: 404_message
+  translation: Sorry, this page does not seem to exist (anymore).
+- id: go_home
+  translation: To the home page
+- id: form_submitted
+  translation: Your message was successfully submitted
+- id: form_respond
+  translation: Thank you for your message. We will get back to you as soon as possible.

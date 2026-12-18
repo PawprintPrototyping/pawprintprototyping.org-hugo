@@ -1,0 +1,75 @@
+name: PR preview
+on:
+  pull_request:
+    branches:
+      - master
+    types: [opened, synchronize, reopened, closed]
+
+env:
+  PREVIEW_SITE: pawprint-pr-${{ github.event.pull_request.number }}
+  BUNNY_CLI: "@bunny.net/cli@0.25"
+
+# One run per PR at a time; don't cancel mid-upload.
+concurrency:
+  group: pr-preview-${{ github.event.pull_request.number }}
+  cancel-in-progress: false
+
+jobs:
+  preview:
+    # Don't run on forks
+    if: github.event.action != 'closed' && github.event.pull_request.head.repo.full_name == github.repository && github.actor != 'dependabot[bot]'
+    runs-on: ubuntu-26.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      deployments: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          submodules: true
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Setup Hugo
+        uses: peaceiris/actions-hugo@d1c81a15d4e6dca7086a17b9c2565cb70fd576bf # v3
+        with:
+          hugo-version: '0.159.2'
+          extended: true
+      - name: Build
+        run: hugo --minify --baseURL "/"
+      - name: Create preview site if missing
+        env:
+          BUNNY_API_KEY: ${{ secrets.BUNNYNET_API_KEY }}
+        run: |
+          if ! npx -y "$BUNNY_CLI" sites show "$PREVIEW_SITE" --api-key "$BUNNY_API_KEY" >/dev/null 2>&1; then
+            npx -y "$BUNNY_CLI" sites create "$PREVIEW_SITE" --no-link --api-key "$BUNNY_API_KEY"
+          fi
+      - name: Deploy preview
+        id: deploy
+        uses: BunnyWay/actions/deploy-site@931a74b9c45ea9f9f01435fbbf1649830e67d3b3 # deploy-site_0.1.2
+        with:
+          site: ${{ env.PREVIEW_SITE }}
+          directory: public
+          api_key: ${{ secrets.BUNNYNET_API_KEY }}
+          environment: preview-pr-${{ github.event.pull_request.number }}
+      - name: Comment preview URL on the PR
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PREVIEW_URL: ${{ steps.deploy.outputs.url }}
+        run: |
+          gh pr comment "${{ github.event.pull_request.number }}" --edit-last --create-if-none \
+            --body "Preview for ${GITHUB_SHA::7}: ${PREVIEW_URL}"
+
+  cleanup:
+    if: github.event.action == 'closed' && github.event.pull_request.head.repo.full_name == github.repository && github.actor != 'dependabot[bot]'
+    runs-on: ubuntu-26.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - name: Delete preview site
+        env:
+          BUNNY_API_KEY: ${{ secrets.BUNNYNET_API_KEY }}
+        run: |
+          npx -y "$BUNNY_CLI" sites delete "$PREVIEW_SITE" --force --api-key "$BUNNY_API_KEY" \
+            || echo "No preview site to delete."

@@ -1,0 +1,36 @@
+---
+name: 🌈 GitHub Actions Security Analysis (zizmor)
+
+on:
+  push:
+    branches:
+      - "master"
+  pull_request:
+    branches: 
+      - "**"
+
+permissions:
+  contents: read
+
+jobs:
+  gha-lint:
+    timeout-minutes: 30
+    name: GitHub Actions lint
+    runs-on: ubuntu-latest
+    permissions:
+      checks: write
+      contents: read
+      pull-requests: write
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Run actionlint, zizmor, and ghalint
+        uses: ne-sachirou/lint-gha-reviewdog@fbfa277f2be87259aa746b91ad4afccc988d534e  # v0.1.0
+        with:
+          # Skip write token on dependabot PRs
+          github_token: ${{ github.actor != 'dependabot[bot]' && github.token || '' }}
+          reporter: ${{ github.actor == 'dependabot[bot]' && 'local' || 'github-pr-review' }}
+          toolset: all

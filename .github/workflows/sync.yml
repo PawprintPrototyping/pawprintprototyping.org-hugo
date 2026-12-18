@@ -1,0 +1,92 @@
+name: Sync github repo with Forgejo
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - '**'
+    tags:
+      - '**'
+  delete:
+
+permissions:
+  contents: read
+
+# Each run syncs every ref, queue runs
+concurrency:
+  group: ${{ github.workflow }}
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    name: Sync git repo
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Setup SSH key
+        env:
+          DISROOT_SSH_PRIVATE_KEY: ${{ secrets.DISROOT_SSH_PRIVATE_KEY }}
+        run: |
+            mkdir -p ~/.ssh
+            chmod 700 ~/.ssh
+            echo "git.disroot.org ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIBl6QhMLV//e4QkBnkk8eyFbL1B0CTrJ1HiTaqncGSv1" >> ~/.ssh/known_hosts
+            (umask 077 && printf '%s\n' "$DISROOT_SSH_PRIVATE_KEY" > ~/.ssh/forge.key)
+            chmod 400 ~/.ssh/forge.key
+
+            echo "Host git.disroot.org
+            Hostname git.disroot.org
+            IdentityFile ~/.ssh/forge.key
+            IdentitiesOnly yes" > ~/.ssh/config
+
+      - name: Push all branches
+        run: |
+            git remote add forge ssh://git@git.disroot.org/pawprint/admin.git
+            git fetch origin '+refs/heads/*:refs/remotes/origin/*' '+refs/tags/*:refs/tags/*'
+            git fetch forge '+refs/heads/*:refs/remotes/forge/*'
+
+            failed=0
+            for ref in $(git for-each-ref --format='%(refname:strip=3)' refs/remotes/origin/); do
+              [ "$ref" = "HEAD" ] && continue
+              # Disroot already has everything GitHub has (or more): nothing to push.
+              if git rev-parse --verify -q "refs/remotes/forge/$ref" >/dev/null \
+                 && git merge-base --is-ancestor "refs/remotes/origin/$ref" "refs/remotes/forge/$ref"; then
+                echo "Skipping $ref: forge is up to date or ahead"
+                continue
+              fi
+              # Non-forced push: fails if the branches have diverged.
+              git push forge "refs/remotes/origin/$ref:refs/heads/$ref" || { echo "::error::Failed to push $ref"; failed=1; }
+            done
+
+            # Prune forge branches deleted on GitHub, but only if no commits would be lost:
+            # the branch tip must already be reachable from a branch GitHub still has.
+            for ref in $(git for-each-ref --format='%(refname:strip=3)' refs/remotes/forge/); do
+              [ "$ref" = "HEAD" ] && continue
+              git rev-parse --verify -q "refs/remotes/origin/$ref" >/dev/null && continue
+              merged=0
+              for keep in $(git for-each-ref --format='%(refname)' refs/remotes/origin/); do
+                if git merge-base --is-ancestor "refs/remotes/forge/$ref" "$keep"; then
+                  merged=1
+                  break
+                fi
+              done
+              if [ "$merged" = "1" ]; then
+                git push forge ":refs/heads/$ref" || { echo "::error::Failed to delete $ref on disroot"; failed=1; }
+              else
+                echo "::warning::Branch $ref was deleted on GitHub but has unmerged commits on disroot; not deleting"
+              fi
+            done
+
+            # Tag deletions are not mirrored.
+            git push forge --tags || { echo "::error::Failed to push tags"; failed=1; }
+
+            exit $failed
+
+            # We need GH credentials to push forge changes back to GitHub, so the sync is one way for now.
