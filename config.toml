@@ -164,9 +164,14 @@ URL = "https://wikijs.pawprintprototyping.org/"
 weight = 5
 
 [[Languages.en.menu.main]]
+name = "Tools"
+URL = "https://wikijs.pawprintprototyping.org/tools"
+weight = 6 
+
+[[Languages.en.menu.main]]
 name = "Blog"
 URL = "blog"
-weight = 6
+weight = 7
 
 #[[Languages.en.menu.main]]
 #weight = 6
@@ -176,7 +181,7 @@ weight = 6
 [[Languages.en.menu.main]]
 name = "FAQ"
 URL = "/faq"
-weight = 7
+weight = 8
 
 
 #  #[[Languages.en.menu.main]]
@@ -187,25 +192,25 @@ weight = 7
 [[Languages.en.menu.main]]
 name = "Bylaws"
 URL = "/pages/bylaws"
-weight = 7
+weight = 9
 
 
 [[Languages.en.menu.main]]
 name = "Contact"
 URL = "contact"
-weight = 9
+weight = 10
 
 [[Languages.en.menu.main]]
 name = "Visit"
 URL = "visit-us"
-weight = 10
+weight = 11
 
 [[Languages.en.menu.main]]
 name = "Status"
 id = "spaceswitch"
 pre = '<span id="spacestatus" class=""></i></span>'
 URL = "https://wikijs.pawprintprototyping.org/en/space-switch"
-weight = 11
+weight = 12
 
 # footer menu
 [[Languages.en.menu.footer]]
