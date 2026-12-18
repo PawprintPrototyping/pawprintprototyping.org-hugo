@@ -84,7 +84,7 @@ layout: "single"
 <script>
   document.addEventListener('DOMContentLoaded', function() {
     var calendarFeedUrl = 'https://events.pawprintprototyping.org/feed/instance/ics';
-    var calendarSubscriptionUrl = 'https://pawprintprototyping.org/calendar.ics';
+    var calendarSubscriptionUrl = calendarFeedUrl;
     var isMobile = window.matchMedia('(max-width: 767px)').matches;
     var calendarEl = document.getElementById('calendar');
     var calendar = new FullCalendar.Calendar(calendarEl, {
@@ -183,13 +183,13 @@ layout: "single"
     <p>See upcoming Pawprint events in your calendar automatically.</p>
     <div class='calendar-subscribe-actions row'>
       <div class='col-sm-4'>
-        <a class='btn btn-main btn-icon btn-round btn-block' href='webcal://pawprintprototyping.org/calendar.ics'>
+        <a class='btn btn-main btn-icon btn-round btn-block' href='webcal://events.pawprintprototyping.org/feed/instance/ics'>
           <i class='fas fa-calendar-plus' aria-hidden='true'></i>
           <span>Open in calendar app</span>
         </a>
       </div>
       <div class='col-sm-4'>
-        <a class='btn btn-main btn-icon btn-round btn-block' href='https://calendar.google.com/calendar/render?cid=webcal%3A%2F%2Fpawprintprototyping.org%2Fcalendar.ics' target='_blank' rel='noopener'>
+        <a class='btn btn-main btn-icon btn-round btn-block' href='https://calendar.google.com/calendar/render?cid=webcal%3A%2F%2Fevents.pawprintprototyping.org%2Ffeed%2Finstance%2Fics' target='_blank' rel='noopener'>
           <i class='fab fa-google' aria-hidden='true'></i>
           <span>Add to Google Calendar</span>
         </a>
