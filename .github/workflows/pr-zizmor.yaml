@@ -30,5 +30,7 @@ jobs:
       - name: Run actionlint, zizmor, and ghalint
         uses: ne-sachirou/lint-gha-reviewdog@fbfa277f2be87259aa746b91ad4afccc988d534e  # v0.1.0
         with:
-          github_token: ${{ github.token }}
+          # Skip write token on dependabot PRs
+          github_token: ${{ github.actor != 'dependabot[bot]' && github.token || '' }}
+          reporter: ${{ github.actor == 'dependabot[bot]' && 'local' || 'github-pr-review' }}
           toolset: all
