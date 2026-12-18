@@ -28,3 +28,45 @@
   width: 100%;
   z-index: 0;
 }
+
+// Beef up the main link style for better visibility
+main p a {
+  color: #514478;
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-thickness: 0.08em;
+  text-underline-offset: 0.15em;
+}
+
+main p a:hover,
+main p a:focus-visible {
+  color: #332650;
+  text-decoration-thickness: 0.12em;
+}
+
+main p a:focus-visible {
+  outline: 2px solid #514478;
+  outline-offset: 2px;
+}
+
+// Keep homepage feature text legible over background image
+.feature p {
+  color: #4f5357;
+}
+
+@media (max-width: 991px) {
+  .feature .col-md-6 {
+    width: calc(100% - 30px);
+    margin-left: 15px;
+    padding: 32px;
+    background: rgba(255, 255, 255, 0.94);
+    border-radius: 4px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.18);
+  }
+}
+
+@media (max-width: 480px) {
+  .feature .col-md-6 {
+    padding: 24px;
+  }
+}
